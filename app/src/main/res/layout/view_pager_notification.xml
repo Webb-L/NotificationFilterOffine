@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
+
+        <RadioGroup
+            android:id="@+id/type"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <RadioButton
+                android:id="@+id/un_filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                tools:text="RadioButton" />
+
+            <RadioButton
+                android:id="@+id/filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="RadioButton" />
+
+        </RadioGroup>
+
+        <top.webb_l.notificationfilter.offline.ui.component.RefreshAndMoreRecyclerView
+            android:id="@+id/noFilterRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadeScrollbars="true"
+            android:scrollbarStyle="outsideInset"
+            android:scrollbars="vertical"
+            android:visibility="visible" />
+
+        <top.webb_l.notificationfilter.offline.ui.component.RefreshAndMoreRecyclerView
+            android:id="@+id/filterRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadeScrollbars="true"
+            android:scrollbarStyle="outsideInset"
+            android:scrollbars="vertical"
+            android:visibility="gone" />
+    </LinearLayout>
+</layout>

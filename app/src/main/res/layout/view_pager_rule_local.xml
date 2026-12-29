@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="top.webb_l.notificationfilter.offline.MyApplication" />
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.fragment.RulesFragment">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp"
+                    tools:ignore="UselessParent">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/ruleError"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="false"
+                            android:checked="false"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:text="@{MyApplication.ruleErrorCount + ``}"
+                            app:chipIcon="@drawable/ic_baseline_error_outline"
+                            app:chipStrokeWidth="0dp"
+                            tools:text="10" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/tasks"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="false"
+                            android:checked="false"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:text="@string/task"
+                            app:chipIcon="@drawable/ic_baseline_task_alt"
+                            app:chipStrokeWidth="0dp"
+                            tools:visibility="visible" />
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <ImageButton
+                        android:id="@+id/search"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="end|center"
+                        android:background="?android:selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/search"
+                        app:srcCompat="@drawable/ic_baseline_filter_alt"
+                        tools:ignore="SpeakableTextPresentCheck" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
+
+            <top.webb_l.notificationfilter.offline.ui.component.RefreshAndMoreRecyclerView
+                android:id="@+id/refreshMore"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <top.webb_l.notificationfilter.offline.ui.component.TipLoadDataMaskPage
+                android:id="@+id/maskPage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            android:id="@+id/createRule"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:clickable="true"
+            android:text="@string/create_rule"
+            app:icon="@drawable/ic_baseline_add" />
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

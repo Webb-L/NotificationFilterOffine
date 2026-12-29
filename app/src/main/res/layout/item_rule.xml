@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="rule"
+            type="top.webb_l.notificationfilter.offline.viewmodel.local.rules.RuleViewModel" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical"
+        tools:ignore="UselessParent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{rule.info.simple.name}"
+            android:textAppearance="?attr/textAppearanceBody2"
+            tools:text="通知过滤" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            tools:ignore="UselessParent">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="@{rule.count+``}"
+                app:drawableStartCompat="@drawable/ic_baseline_check_circle_outline" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/icon"
+                android:visibility="@{rule.isWarning?View.VISIBLE:View.GONE}"
+                app:srcCompat="@drawable/ic_baseline_warning" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/icon"
+                android:visibility="@{rule.info.simple.isUse?View.VISIBLE:View.GONE}"
+                app:srcCompat="@drawable/ic_baseline_check_white" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/icon"
+                android:visibility="@{rule.info.simple.isFixed?View.VISIBLE:View.GONE}"
+                app:srcCompat="@drawable/ic_baseline_vertical_align_top" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/icon"
+                android:visibility="@{rule.info.simple.isLock?View.VISIBLE:View.GONE}"
+                app:srcCompat="@drawable/ic_baseline_lock" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="8dp"
+                android:visibility="@{rule.isWarning||rule.info.simple.isUse||rule.info.simple.isFixed||rule.info.simple.isLock?View.VISIBLE:View.GONE}" />
+
+            <LinearLayout
+                android:id="@+id/event"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="8dp"
+                android:visibility="@{rule.upgradeState?View.VISIBLE:View.GONE}" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/icon"
+                android:visibility="@{rule.upgradeState?View.VISIBLE:View.GONE}"
+                app:srcCompat="@drawable/ic_baseline_upload" />
+
+        </LinearLayout>
+    </LinearLayout>
+</layout>

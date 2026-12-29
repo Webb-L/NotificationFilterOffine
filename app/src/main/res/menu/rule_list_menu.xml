@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/editGroup"
+        android:title="@string/edit_package_group" />
+    <item
+        android:id="@+id/fixed"
+        android:title="@string/fixed" />
+    <item
+        android:id="@+id/unfixed"
+        android:title="@string/unfixed" />
+    <item
+        android:id="@+id/createRule"
+        android:title="@string/create_rule" />
+    <item
+        android:id="@+id/addRule"
+        android:title="@string/add_rule" />
+    <item
+        android:id="@+id/sortRules"
+        android:title="@string/rule_sort" />
+    <item
+        android:id="@+id/exportRule"
+        android:title="@string/export_rules" />
+    <item
+        android:id="@+id/liftAll"
+        android:title="@string/lift_all" />
+    <item
+        android:id="@+id/deletePackageGroup"
+        android:title="@string/delete_package_group" />
+</menu>

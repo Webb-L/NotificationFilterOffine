@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/app_bar_switch"
+        android:icon="@drawable/ic_baseline_electrical_services"
+        android:title="@string/notification_listening_service"
+        app:actionLayout="@layout/switch_item" />
+
+    <item android:title="@string/title_rules">
+        <menu>
+            <item
+                android:id="@+id/import_rules"
+                android:icon="@drawable/ic_baseline_rule"
+                android:title="@string/import_rules" />
+            <item
+                android:id="@+id/export_rules"
+                android:icon="@drawable/ic_baseline_rule"
+                android:title="@string/export_rules" />
+            <item
+                android:id="@+id/test_rules"
+                android:icon="@drawable/ic_baseline_view_in_ar"
+                android:title="@string/test_rules" />
+            <item
+                android:id="@+id/regex_template"
+                android:icon="@drawable/ic_baseline_content_paste"
+                android:title="@string/regex_template" />
+            <item
+                android:id="@+id/save_notification"
+                android:icon="@drawable/ic_baseline_save"
+                android:title="@string/save_notification_action" />
+            <item
+                android:id="@+id/rule_broadcast_mode"
+                android:icon="@drawable/ic_baseline_volume_up"
+                android:title="@string/rule_broadcast_mode" />
+        </menu>
+    </item>
+
+    <item android:title="@string/title_notification">
+        <menu>
+            <item
+                android:id="@+id/import_notification"
+                android:icon="@drawable/ic_notifications"
+                android:title="@string/import_notification" />
+            <item
+                android:id="@+id/filter_tip_notification"
+                android:icon="@drawable/ic_notifications"
+                android:title="@string/filtered_notifications_today"
+                app:actionLayout="@layout/switch_item" />
+        </menu>
+    </item>
+
+    <item android:title="@string/other">
+        <menu>
+            <item
+                android:id="@+id/quit"
+                android:icon="@drawable/ic_baseline_exit_to_app"
+                android:title="@string/quit" />
+        </menu>
+    </item>
+</menu>

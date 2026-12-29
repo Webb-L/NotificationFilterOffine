@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!--自动点击通知设置-->
+    <PreferenceCategory
+        android:title="@string/share_notification"
+        app:icon="@drawable/ic_baseline_ios_share">
+        <SeekBarPreference
+            android:defaultValue="2"
+            android:max="5"
+            app:key="continued_share_notification_delay"
+            app:min="1"
+            app:showSeekBarValue="true"
+            app:title="@string/continued_share_notification_delay" />
+
+    </PreferenceCategory>
+
+    <!--固定通知设置-->
+    <PreferenceCategory
+        android:title="@string/fixed_notification"
+        app:icon="@drawable/ic_baseline_vertical_align_top">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="fixed_notification_click_state"
+            android:summaryOff="@string/click_off"
+            android:summaryOn="@string/click_on"
+            android:title="@string/notification_click_state" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="fixed_notification_icon_show_state"
+            android:summaryOff="@string/click_off"
+            android:summaryOn="@string/click_on"
+            android:title="@string/notification_right_icon" />
+    </PreferenceCategory>
+
+    <!--提示通知设置-->
+    <PreferenceCategory
+        android:title="@string/tip_notification"
+        app:icon="@drawable/ic_baseline_tips_and_updates">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="tip_notification_click_state"
+            android:summaryOff="@string/click_off"
+            android:summaryOn="@string/click_on"
+            android:title="@string/notification_click_state" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="tip_notification_icon_show_state"
+            android:summaryOff="@string/click_off"
+            android:summaryOn="@string/click_on"
+            android:title="@string/notification_right_icon" />
+    </PreferenceCategory>
+
+    <!--打开应用设置-->
+    <PreferenceCategory
+        android:title="@string/open_page"
+        app:icon="@drawable/ic_baseline_apps">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="remove_open_fail_app"
+            android:summary="@string/remove_open_fail_app_tip"
+            android:title="@string/remove_open_fail_app" />
+    </PreferenceCategory>
+
+    <!--通知播报设置-->
+    <PreferenceCategory
+        android:title="@string/broadcast_notification"
+        app:icon="@drawable/ic_baseline_volume_up">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="cancel_broadcast_notification"
+            android:summary="@string/cancel_broadcast_notification_tip"
+            android:title="@string/cancel_broadcast_notification" />
+
+        <Preference app:title="@string/more_settings">
+            <intent android:action="com.android.settings.TTS_SETTINGS" />
+        </Preference>
+    </PreferenceCategory>
+
+    <!--弹幕通知设置-->
+    <PreferenceCategory
+        app:icon="@drawable/ic_baseline_subtitles"
+        app:title="@string/barrage_notification">
+        <SeekBarPreference
+            android:max="1000"
+            app:defaultValue="0"
+            app:key="barrage_notification_height"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:summary="@string/barrage_notification_height_description"
+            app:title="@string/barrage_notification_height" />
+
+        <SeekBarPreference
+            android:max="255"
+            app:defaultValue="255"
+            app:key="barrage_notification_openness"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:summary="@string/barrage_notification_openness_description"
+            app:title="@string/openness" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="barrage_notification_is_show_package_icon"
+            app:summary="@string/barrage_notification_is_package_icon_tip"
+            app:title="@string/barrage_notification_is_package_icon" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="barrage_notification_is_show_package_name"
+            app:summary="@string/barrage_notification_is_package_name_tip"
+            app:title="@string/barrage_notification_is_package_name" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="barrage_notification_is_show_title"
+            app:title="@string/barrage_notification_is_show_title" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="barrage_notification_is_show_content"
+            app:title="@string/barrage_notification_is_show_content" />
+
+    </PreferenceCategory>
+
+    <!--自定义铃声设置-->
+    <PreferenceCategory
+        android:title="@string/custom_ringtone"
+        app:icon="@drawable/ic_baseline_music_note">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="cancel_custom_ringtone"
+            android:summary="@string/cancel_custom_ringtone_tip"
+            android:title="@string/cancel_custom_ringtone" />
+
+        <ListPreference
+            android:defaultValue="1"
+            android:entries="@array/custom_ringtone_play_volume_entries"
+            android:entryValues="@array/custom_ringtone_play_volume_values"
+            android:key="custom_ringtone_play_volume"
+            android:title="@string/custom_ringtone_play_volume"
+            app:summary="@string/custom_ringtone_play_volume_tip" />
+    </PreferenceCategory>
+
+    <!--自定义震动设置-->
+    <PreferenceCategory
+        android:title="@string/custom_vibration"
+        app:icon="@drawable/ic_baseline_vibration">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="cancel_custom_vibration"
+            android:summary="@string/cancel_custom_vibration_tip"
+            android:title="@string/cancel_custom_vibration" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

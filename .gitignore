@@ -1,0 +1,35 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+libs/
+# Unused local rule export
+/app/src/main/assets/rules.json
+
+# Android signing and key export files
+*.jks
+*.keystore
+*.keystore.*
+*.pepk
+/deployment_cert.der
+/encryption_public_key.pem
+/notificationfilter.pem
+/output.zip
+/pepk.jar
+
+# Local migration script and Android Studio exports
+/delete_server.sh
+/app/debug/
+*.apk
+*.aab
+*.apks
+*.p12
+*.pfx
+*.pem
+*.key

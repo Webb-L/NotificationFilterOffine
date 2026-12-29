@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/syncRule"
+        android:enabled="false"
+        android:title="@string/sync_rule" />
+    <item
+        android:id="@+id/testRule"
+        android:title="@string/test_rules" />
+    <item
+        android:id="@+id/sortRule"
+        android:title="@string/rule_sort" />
+</menu>

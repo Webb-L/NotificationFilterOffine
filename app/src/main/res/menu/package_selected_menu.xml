@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/open_app"
+        android:title="@string/open_app" />
+    <item
+        android:id="@+id/copy_name"
+        android:title="@string/copy_name" />
+    <item
+        android:id="@+id/copy_package_name"
+        android:title="@string/copy_package_name" />
+    <item
+        android:id="@+id/see_more"
+        android:title="@string/see_more" />
+    <item
+        android:id="@+id/delete_package"
+        android:title="@string/remove_app_info" />
+</menu>

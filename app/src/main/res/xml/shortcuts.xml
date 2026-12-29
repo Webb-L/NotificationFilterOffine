@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_baseline_settings_purple"
+        android:shortcutDisabledMessage="@string/settings"
+        android:shortcutId="settings"
+        android:shortcutLongLabel="@string/settings"
+        android:shortcutShortLabel="@string/settings">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="top.webb_l.notificationfilter.offline.ui.activity.local.SettingsActivity"
+            android:targetPackage="top.webb_l.notificationfilter.offline" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_baseline_notifications_purple"
+        android:shortcutDisabledMessage="@string/notification_authority_management"
+        android:shortcutId="authority"
+        android:shortcutLongLabel="@string/notification_authority_management"
+        android:shortcutShortLabel="@string/notification_authority_management">
+        <intent android:action="android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_baseline_import_export_purple"
+        android:shortcutDisabledMessage="@string/export_rules"
+        android:shortcutId="export"
+        android:shortcutLongLabel="@string/export_rules"
+        android:shortcutShortLabel="@string/export_rules">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="true"
+            android:targetClass="top.webb_l.notificationfilter.offline.ui.activity.local.rules.ImportExportRulesActivity"
+            android:targetPackage="top.webb_l.notificationfilter.offline" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+</shortcuts>

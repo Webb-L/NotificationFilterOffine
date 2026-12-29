@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        tools:context=".ui.activity.local.rules.RuleListActivity">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fitsSystemWindows="true"
+            app:liftOnScroll="true">
+
+            <com.google.android.material.appbar.CollapsingToolbarLayout
+                style="?attr/collapsingToolbarLayoutMediumStyle"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/collapsingToolbarLayoutMediumSize"
+                app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
+
+                <com.google.android.material.appbar.MaterialToolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize"
+                    app:layout_collapseMode="pin"
+                    app:menu="@menu/rule_list_manager_menu"
+                    app:navigationIcon="@drawable/ic_baseline_arrow_back"
+                    app:title="@string/rule_manager" />
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                tools:ignore="UselessParent">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/ruleCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="false"
+                        android:checked="false"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:chipIcon="@drawable/ic_baseline_rule"
+                        app:chipStrokeWidth="0dp"
+                        tools:text="10" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/ruleUpgrade"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checkable="false"
+                        android:checked="false"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:visibility="gone"
+                        app:chipIcon="@drawable/ic_baseline_upload"
+                        app:chipStrokeWidth="0dp"
+                        tools:text="10"
+                        tools:visibility="visible" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <ImageButton
+                    android:id="@+id/search"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_gravity="end|center"
+                    android:background="?android:selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/icon"
+                    app:srcCompat="@drawable/ic_baseline_filter_alt"
+                    tools:ignore="SpeakableTextPresentCheck" />
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
+
+            <top.webb_l.notificationfilter.offline.ui.component.RefreshAndMoreRecyclerView
+                android:id="@+id/refreshAndMore"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <top.webb_l.notificationfilter.offline.ui.component.TipLoadDataMaskPage
+                android:id="@+id/maskPage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

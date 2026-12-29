@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navigation_notification"
+        android:icon="@drawable/ic_notifications"
+        android:title="@string/title_notification" />
+
+    <item
+        android:id="@+id/navigation_package"
+        android:icon="@drawable/ic_dashboard_black_24dp"
+        android:title="@string/title_package" />
+
+    <item
+        android:id="@+id/navigation_rules"
+        android:icon="@drawable/ic_baseline_rule"
+        android:title="@string/title_rules" />
+</menu>

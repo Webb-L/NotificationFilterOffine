@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="ruleDetailed"
+            type="top.webb_l.notificationfilter.offline.data.RuleDetailedInfo" />
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="top.webb_l.notificationfilter.offline.data.RuleRangeData" />
+
+        <import type="top.webb_l.notificationfilter.offline.data.RuleEventData" />
+
+        <import type="top.webb_l.notificationfilter.offline.utils.GenerateMatchRuleUtils" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:id="@+id/rule_description"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rule_info_text" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/rule_menu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/icon"
+                    app:srcCompat="@drawable/ic_baseline_more_horiz" />
+            </LinearLayout>
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/rule_abnormal_tip"
+                        android:textColor="?attr/colorError"
+                        android:visibility="@{ruleDetailed.events.contains(RuleEventData.SHARE_TO_APP)||ruleDetailed.events.contains(RuleEventData.EASY_SHARE)||ruleDetailed.events.contains(RuleEventData.START_SHORTCUT)?View.VISIBLE:View.GONE}"
+                        app:drawableStartCompat="@drawable/ic_baseline_warning" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="16dp"
+                        android:baselineAligned="false"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            tools:ignore="UselessParent">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@{ruleDetailed.detailed.name}"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                tools:text="@string/app_name" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxEms="5"
+                                android:maxLines="5"
+                                android:text="@{ruleDetailed.detailed.description}"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="?android:attr/textColorSecondary"
+                                tools:text="top.webb_l.notificationfilter.offline" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="8dp"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <Switch
+                                android:id="@+id/isUse"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:checked="@{ruleDetailed.detailed.isUse}"
+                                android:text="@string/use_text"
+                                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+<!--                            <Switch-->
+<!--                                android:id="@+id/isFixed"-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_weight="1"-->
+<!--                                android:checked="@{ruleDetailed.detailed.isFixed}"-->
+<!--                                android:text="@string/fixed_text"-->
+<!--                                tools:ignore="UseSwitchCompatOrMaterialXml" />-->
+
+                            <Switch
+                                android:id="@+id/isLocking"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:checked="@{ruleDetailed.detailed.isLock}"
+                                android:text="@string/locking_text"
+                                tools:ignore="UseSwitchCompatOrMaterialXml" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:cardCornerRadius="25dp"
+                        app:strokeWidth="0dp">
+
+                        <TableLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_margin="16dp"
+                            tools:ignore="UselessParent">
+                            <!--通知渠道类型-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.channel)?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{ruleDetailed.ruleMode(ruleDetailed.detailed.channelType)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--通知渠道-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.channel)?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/notification_channel_text" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{GenerateMatchRuleUtils.toUser(ruleDetailed.detailed.channelType,ruleDetailed.detailed.channel)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--通知规则模式-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.notification) || ruleDetailed.detailed.matchType!=0?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{ruleDetailed.ruleMode(ruleDetailed.detailed.notificationType)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--通知规则-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.notification) || ruleDetailed.detailed.matchType!=0?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/notification_rule_text" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{GenerateMatchRuleUtils.toUser(ruleDetailed.detailed.notificationType,ruleDetailed.detailed.notification)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤范围-->
+                            <TableRow
+                                android:id="@+id/rangeList"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{ruleDetailed.detailed.matchType==1?View.VISIBLE:View.GONE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/filter_range_text" />
+
+                                <com.google.android.material.chip.ChipGroup
+                                    android:id="@+id/rule_range"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    app:singleSelection="false" />
+                            </TableRow>
+                            <!--过滤标题模式-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.title)||ruleDetailed.detailed.matchType!=1?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{ruleDetailed.ruleMode(ruleDetailed.detailed.titleType)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤标题-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.title)||ruleDetailed.detailed.matchType!=1?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/title_text" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{GenerateMatchRuleUtils.toUser(ruleDetailed.detailed.titleType,ruleDetailed.detailed.title)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤内容模式-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.content)||ruleDetailed.detailed.matchType!=1?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{ruleDetailed.ruleMode(ruleDetailed.detailed.contentType)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤内容-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.content)||ruleDetailed.detailed.matchType!=1?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/content_text" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{GenerateMatchRuleUtils.toUser(ruleDetailed.detailed.contentType,ruleDetailed.detailed.content)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤标题模式-->
+                            <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.button)||ruleDetailed.detailed.matchType!=1?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{ruleDetailed.ruleMode(ruleDetailed.detailed.buttonType)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤按钮-->
+                            <TableRow
+                                android:id="@+id/button"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="@{TextUtils.isEmpty(ruleDetailed.detailed.button)||ruleDetailed.detailed.matchType!=1?View.GONE:View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/button_text" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@{GenerateMatchRuleUtils.toUser(ruleDetailed.detailed.buttonType,ruleDetailed.detailed.button)}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+                                    tools:text="(abc|123|./')" />
+                            </TableRow>
+                            <!--过滤事件-->
+                            <TableRow
+                                android:id="@+id/eventList"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/action" />
+
+                                <com.google.android.material.chip.ChipGroup
+                                    android:id="@+id/event"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1" />
+                            </TableRow>
+                        </TableLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/loading"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:visibility="gone">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:padding="32dp" />
+        </androidx.cardview.widget.CardView>
+    </androidx.cardview.widget.CardView>
+</layout>

@@ -1,0 +1,93 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/page_text">
+        <Preference
+            app:fragment="top.webb_l.notificationfilter.offline.ui.activity.local.SettingsActivity$RuleCreateEditFragment"
+            app:icon="@drawable/ic_baseline_rule"
+            app:key="setting_home"
+            app:title="@string/title_activity_rule_editor" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/function_text">
+        <EditTextPreference
+            android:dialogMessage="@string/create_output_variable_description"
+            app:defaultValue="@string/global_variable_default_text"
+            app:icon="@drawable/ic_baseline_design_services"
+            app:key="global_variable_text"
+            app:title="@string/global_variable" />
+        <Preference
+            app:icon="@drawable/ic_baseline_content_paste"
+            app:key="regex_template"
+            app:title="@string/regex_template">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:targetClass="top.webb_l.notificationfilter.offline.ui.activity.local.rules.RuleRegexTemplateManageActivity"
+                android:targetPackage="top.webb_l.notificationfilter.offline" />
+        </Preference>
+        <Preference
+            app:fragment="top.webb_l.notificationfilter.offline.ui.activity.local.SettingsActivity$FilterRuleFragment"
+            app:icon="@drawable/ic_baseline_filter_alt"
+            app:key="filter_rule"
+            app:title="@string/filter_rule" />
+        <Preference
+            app:fragment="top.webb_l.notificationfilter.offline.ui.activity.local.SettingsActivity$NotificationHistoryManageFragment"
+            app:icon="@drawable/ic_baseline_manage_history"
+            app:key="notification_history"
+            app:title="@string/notification_history" />
+        <Preference
+            app:fragment="top.webb_l.notificationfilter.offline.ui.activity.local.SettingsActivity$ServiceManageFragment"
+            app:icon="@drawable/ic_baseline_electrical_services"
+            app:key="service_manager"
+            app:title="@string/service_manager" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_baseline_hide_source"
+            android:key="is_hide_activity"
+            android:title="@string/is_hide_activity_title" />
+        <ListPreference
+            app:defaultValue="0"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/notification_group_values"
+            app:icon="@drawable/ic_baseline_color_lens"
+            app:key="theme_mode"
+            app:title="@string/theme" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/other_text">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_baseline_privacy_tip"
+            android:key="isPrivacyPolicy"
+            android:title="@string/privacy_policy" />
+
+        <Preference
+            app:icon="@drawable/ic_baseline_delete_outline"
+            app:key="setting_clear_data"
+            app:title="@string/clear_data" />
+
+        <Preference
+            app:icon="@drawable/ic_baseline_construction"
+            app:key="fix_bad_data"
+            app:title="@string/fix_bad_data">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:targetClass="top.webb_l.notificationfilter.offline.ui.activity.local.FixBadDataActivity"
+                android:targetPackage="top.webb_l.notificationfilter.offline" />
+        </Preference>
+
+        <Preference
+            app:key="import_settings"
+            app:summary="@string/tip_restart_the_app"
+            app:title="@string/import_settings" />
+        <Preference
+            app:key="export_settings"
+            app:title="@string/export_settings" />
+        <Preference
+            app:key="setting_about"
+            app:title="@string/about" />
+        <Preference />
+    </PreferenceCategory>
+
+
+</PreferenceScreen>

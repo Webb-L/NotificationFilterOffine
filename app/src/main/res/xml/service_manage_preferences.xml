@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/service_manager">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="notification_listening_service"
+            android:title="@string/notification_listening_service"
+            app:summary="@string/notification_listening_service_tip" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/other">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="is_use_scheduled_cleanup_notification_service"
+            android:title="@string/scheduled_cleanup_notification_service"
+            app:dependency="notification_listening_service"
+            app:summary="@string/scheduled_cleanup_notification_service_tip" />
+    </PreferenceCategory>
+</PreferenceScreen>

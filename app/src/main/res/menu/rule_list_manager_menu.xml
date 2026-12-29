@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/createRule"
+        android:icon="@drawable/ic_baseline_add"
+        android:title="@string/create_rule"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/testRule"
+        android:title="@string/test_rules" />
+    <item
+        android:id="@+id/exportRule"
+        android:title="@string/export_rules" />
+</menu>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="files"
+        path="action/save" />
+
+    <external-files-path
+        name="external_files"
+        path="action/save" />
+
+    <external-cache-path
+        name="cache"
+        path="." />
+
+    <external-path
+        name="external_path"
+        path="Documents/action/save" />
+</paths>

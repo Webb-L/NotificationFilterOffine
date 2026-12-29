@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission
+        android:name="android.permission.READ_LOGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+    <uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".MyApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NotificationFilter">
+        <activity
+            android:name=".ui.activity.ColorPickerActivity"
+            android:exported="true" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleOpenWidgetViewActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.activity.local.packages.PackageGroupActivity"
+            android:exported="true"
+            android:label="@string/title_package_group" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleBroadcastModeActivity"
+            android:exported="true"
+            android:label="@string/rule_broadcast_mode" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleActionShareConfigActivity"
+            android:exported="false"
+            android:label="@string/action_share_config" />
+        <activity
+            android:name=".ui.activity.local.FixBadDataActivity"
+            android:exported="true"
+            android:label="@string/fix_bad_data" />
+        <activity
+            android:name=".ui.activity.local.notifications.ImportNotificationActivity"
+            android:exported="true"
+            android:label="@string/import_notification" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleSaveNotificationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.notifications.NotificationActivity"
+            android:exported="false" /> <!-- <activity -->
+        <!-- android:name=".ui.activity.local.rules.RulePictureInPictureActivity" -->
+        <!-- android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" -->
+        <!-- android:exported="true" -->
+        <!-- android:hardwareAccelerated="true" -->
+        <!-- android:resizeableActivity="true" -->
+        <!-- android:supportsPictureInPicture="true"> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="android.intent.action.MAIN" /> -->
+        <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+        <!-- </intent-filter> -->
+        <!-- </activity> -->
+        <activity
+            android:name=".ui.activity.local.task.TaskEditActivity"
+            android:exported="false"
+            android:label="@string/task_edit_or_create" />
+        <activity
+            android:name=".ui.activity.local.task.TaskActivity"
+            android:exported="false"
+            android:label="@string/task_list" />
+        <activity
+            android:name=".ui.activity.local.AboutActivity"
+            android:exported="true"
+            android:label="@string/about" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleRegexTemplateManageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleEditorActivity"
+            android:exported="false"
+            android:label="@string/title_activity_rule_editor"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.activity.local.packages.PackageGroupEditActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.UpgradeActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.notifications.channel.ChannelEditActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.notifications.channel.ChannelManageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.ClearDataActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleErrorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleEditActivity"
+            android:exported="true"
+            android:label="@string/create_rule">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.activity.local.packages.PackageInfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleTestActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:label="@string/test_rules"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true" />
+        <activity
+            android:name=".ui.activity.local.rules.RuleSortActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.rules.ImportExportRulesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.local.MainActivity"
+            android:exported="false"
+            android:label="@string/home" />
+        <activity
+            android:name=".ui.activity.InitActivity"
+            android:exported="false"
+            android:label="@string/init" />
+        <activity
+            android:name=".ui.activity.local.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="activity" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <service
+            android:name=".service.TestRuleService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+        <service
+            android:name=".service.DeleteOverdueNotificationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+        <service
+            android:name=".service.PlayRingtoneService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+        <service
+            android:name=".service.FilterNotificationListenerService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.MEDIA_MOUNTED" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.ACTION_TIME_TICK" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".service.OpenOtherAppNotificationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+        <service
+            android:name=".service.rules.RuleOpenWidgetActionService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+        <service
+            android:name=".service.TaskService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+    </application>
+
+</manifest>

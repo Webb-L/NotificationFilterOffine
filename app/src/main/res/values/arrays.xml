@@ -1,0 +1,193 @@
+<resources>
+    <string-array name="notification_group_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <!--播放音量-->
+    <string-array name="custom_ringtone_play_volume_entries">
+        <item>@string/barrier_free_volume</item>
+        <item>@string/beep_volume</item>
+        <item>@string/dual_audio_volume</item>
+        <item>@string/music_volume</item>
+        <item>@string/notification_volume</item>
+        <item>@string/incoming_call_volume</item>
+        <item>@string/system_volume</item>
+        <item>@string/call_volume</item>
+    </string-array>
+    <string-array name="custom_ringtone_play_volume_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+
+    <!--保存时间-->
+    <string-array name="notification_save_time_entries">
+        <item>@string/ninety_days</item>
+        <item>@string/sixty_days</item>
+        <item>@string/thirty_days</item>
+        <item>@string/fifteen_days</item>
+        <item>@string/ten_days</item>
+        <item>@string/five_days</item>
+    </string-array>
+    <string-array name="notification_save_time_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
+    <!--主题-->
+    <string-array name="theme_entries">
+        <item>@string/theme_follow_system</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+    </string-array>
+
+    <!--匹配类型-->
+    <string-array name="rule_match_type">
+        <item>@string/fuzzy_match</item>
+        <item>@string/custom_match</item>
+    </string-array>
+
+    <!--过滤类型-->
+    <string-array name="rule_filter_modes">
+        <item>@string/contains_keywords</item>
+        <item>@string/not_contains_keywords</item>
+        <item>@string/exactly_equal</item>
+        <item>@string/exactly_not_equal</item>
+        <item>@string/contains_a_without_b</item>
+    </string-array>
+
+    <string-array name="rule_filter_description_modes">
+        <item>@string/rule_filter_keyword</item>
+        <item>@string/rule_filter_keyword</item>
+        <item>@string/input_regular</item>
+        <item>@string/input_regular</item>
+        <item>@string/rule_filter_contains_a_but_not_b</item>
+    </string-array>
+
+    <string-array name="rule_search_status">
+        <item>@string/all</item>
+        <item>@string/use</item>
+        <item>@string/locking</item>
+    </string-array>
+
+    <string-array name="rule_scene_run_config_entries">
+        <item>@string/do_not_disturb_mode</item>
+        <item>@string/quiet_mode</item>
+        <item>@string/vibration_mode</item>
+    </string-array>
+
+    <string-array name="exec_date">
+        <item>@string/monday</item>
+        <item>@string/tuesday</item>
+        <item>@string/wednesday</item>
+        <item>@string/thursday</item>
+        <item>@string/friday</item>
+        <item>@string/saturday</item>
+        <item>@string/sunday</item>
+    </string-array>
+
+    <string-array name="activity_actions_keys">
+        <item>android.intent.action.MAIN</item>
+        <item>android.intent.action.VIEW</item>
+        <item>android.intent.action.ATTACH_DATA</item>
+        <item>android.intent.action.EDIT</item>
+        <item>android.intent.action.PICK</item>
+        <item>android.intent.action.CHOOSER</item>
+        <item>android.intent.action.GET_CONTENT</item>
+        <item>android.intent.action.DIAL</item>
+        <item>android.intent.action.CALL</item>
+        <item>android.intent.action.SEND</item>
+        <item>android.intent.action.SENDTO</item>
+        <item>android.intent.action.ANSWER</item>
+        <item>android.intent.action.INSERT</item>
+        <item>android.intent.action.DELETE</item>
+        <item>android.intent.action.RUN</item>
+        <item>android.intent.action.SYNC</item>
+        <item>android.intent.action.PICK_ACTIVITY</item>
+        <item>android.intent.action.SEARCH</item>
+        <item>android.intent.action.WEB_SEARCH</item>
+    </string-array>
+
+    <string-array name="activity_actions_values">
+        <item>@string/activity_actions_values_1</item>
+        <item>@string/activity_actions_values_2</item>
+        <item>@string/activity_actions_values_3</item>
+        <item>@string/activity_actions_values_4</item>
+        <item>@string/activity_actions_values_5</item>
+        <item>@string/activity_actions_values_6</item>
+        <item>@string/activity_actions_values_7</item>
+        <item>@string/activity_actions_values_8</item>
+        <item>@string/activity_actions_values_9</item>
+        <item>@string/activity_actions_values_10</item>
+        <item>@string/activity_actions_values_11</item>
+        <item>@string/activity_actions_values_12</item>
+        <item>@string/activity_actions_values_13</item>
+        <item>@string/activity_actions_values_14</item>
+        <item>@string/activity_actions_values_15</item>
+        <item>@string/activity_actions_values_16</item>
+        <item>@string/activity_actions_values_17</item>
+        <item>@string/activity_actions_values_18</item>
+        <item>@string/activity_actions_values_19</item>
+    </string-array>
+
+    <string-array name="share_app_argument">
+        <item>string</item>
+        <item>int</item>
+        <item>short</item>
+        <item>long</item>
+        <item>byte</item>
+        <item>boolean</item>
+        <item>float</item>
+        <item>double</item>
+    </string-array>
+
+    <string-array name="task_operate_rule">
+        <item>@string/use</item>
+        <item>@string/cancel_use</item>
+        <item>@string/fixed</item>
+        <item>@string/cancel_fixed</item>
+        <item>@string/locking</item>
+        <item>@string/unlocking</item>
+    </string-array>
+    <string-array name="task_operate_rule_broadcast_mode">
+        <item>@string/use</item>
+        <item>@string/cancel_use</item>
+    </string-array>
+
+    <string-array name="task_type">
+        <item>@string/title_rules</item>
+        <item>@string/rule_broadcast_mode</item>
+    </string-array>
+
+    <string-array name="rule_save_notification_location">
+        <item>@string/rule_save_notification_location_internal</item>
+        <item>@string/rule_save_notification_location_external</item>
+        <item>@string/rule_save_notification_location_shared</item>
+    </string-array>
+
+    <string-array name="device_status_types">
+        <item>@string/black_exec</item>
+        <item>@string/lock_exec</item>
+        <item>@string/unlock_exec</item>
+        <item>@string/landscape_exec</item>
+        <item>@string/portrait_exec</item>
+        <item>@string/call_exec</item>
+    </string-array>
+
+    <string-array name="exec_date_types">
+        <item>@string/all</item>
+        <item>@string/monday_to_friday</item>
+        <item>@string/saturday_and_sunday</item>
+    </string-array>
+</resources>

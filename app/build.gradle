@@ -1,0 +1,179 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    compileSdkVersion 34
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        applicationId "top.webb_l.notificationfilter.offline"
+        minSdk 26
+        targetSdk 34
+        versionCode 166
+        versionName '3.0.0(offine)'
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+    }
+
+    androidResources {
+        // Local rule exports are not part of the APK.
+        ignoreAssetsPatterns.add('rules.json')
+    }
+
+    sourceSets {
+        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
+    }
+
+    buildTypes {
+        release {
+            buildConfigField "boolean", "LOG_DEBUG", "false" //不显示log
+            zipAlignEnabled true     //Zipalign优化
+            shrinkResources true    // 移除无用的resource文件
+            minifyEnabled true     //混淆
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility "17"
+        targetCompatibility "17"
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.4.7"
+    }
+    buildFeatures {
+        dataBinding true
+        viewBinding true
+        compose true
+        buildConfig true
+    }
+
+    namespace 'top.webb_l.notificationfilter.offline'
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+dependencies {
+    constraints {
+        implementation 'androidx.profileinstaller:profileinstaller:1.3.1'
+    }
+    //noinspection GradleDependency
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation "android.arch.lifecycle:extensions:1.1.1"
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.7.6'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.7.6'
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    //noinspection GradleCompatible
+    implementation "com.android.support:support-compat:28.0.0"
+    //noinspection GradleCompatible
+    implementation 'com.android.support:cardview-v7:28.0.0'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
+    implementation 'androidx.annotation:annotation:1.7.1'
+    implementation 'javax.annotation:javax.annotation-api:1.3.2'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'net.lingala.zip4j:zip4j:2.9.1'
+    implementation 'androidx.test.ext:junit-ktx:1.1.5'
+    implementation 'com.blacksquircle.ui:editorkit:2.9.0'
+    implementation 'com.blacksquircle.ui:language-json:2.9.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'com.google.accompanist:accompanist-flowlayout:0.32.0'
+    implementation 'com.google.accompanist:accompanist-pager:0.32.0'
+    implementation 'com.himanshoe:charty:1.1.3-alpha05'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.navigation:navigation-compose:2.7.6'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+//    implementation 'com.github.axet:zip4j:2.9.0-1'
+    implementation 'androidx.paging:paging-runtime-ktx:3.2.1'
+    // alternatively - without Android dependencies for tests
+    testImplementation 'androidx.paging:paging-common-ktx:3.2.1'
+    // Room
+    def room_version = '2.6.1'
+
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+    kapt "androidx.room:room-compiler:$room_version"
+
+    implementation 'androidx.room:room-ktx:2.6.1'
+    implementation 'android.arch.persistence.room:runtime:1.1.1'
+    annotationProcessor 'android.arch.persistence.room:compiler:1.1.1'
+    kapt 'android.arch.persistence.room:compiler:1.1.1'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    // DataStore
+    implementation "androidx.datastore:datastore-preferences:1.0.0"
+    implementation "androidx.biometric:biometric-ktx:1.2.0-alpha05"
+    androidTestImplementation "android.arch.persistence.room:testing:1.1.1"
+
+    implementation 'androidx.compose.foundation:foundation:1.5.4'
+
+    def accompanist_version = '0.32.0'
+    implementation "com.google.accompanist:accompanist-drawablepainter:$accompanist_version"
+    implementation 'com.google.accompanist:accompanist-insets:0.30.1'
+    implementation "com.google.accompanist:accompanist-insets-ui:$accompanist_version"
+    implementation "com.google.accompanist:accompanist-systemuicontroller:$accompanist_version"
+
+    implementation 'androidx.compose.ui:ui:1.5.4'
+
+    // Compose
+    // 使用 MDC 主题时
+//    implementation "com.google.android.material:compose-theme-adapter:1.1.22"
+    implementation 'androidx.compose.material3:material3:1.2.0-beta02'
+    implementation 'androidx.compose.ui:ui-tooling-preview:1.5.4'
+    debugImplementation 'androidx.compose.ui:ui-tooling:1.5.4'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    //Paging 3.0
+    implementation 'androidx.paging:paging-compose:3.2.1'
+    implementation 'com.google.accompanist:accompanist-swiperefresh:0.32.0'
+    // UI Tests
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.5.4'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest:1.5.4'
+    // Optional - Included automatically by material, only add when you need
+    // the icons but not the material library (e.g. when using Material3 or a
+    // custom design system based on Foundation)
+    implementation 'androidx.compose.material:material-icons-core:1.5.4'
+    // Optional - Add full set of material icons
+    implementation 'androidx.compose.material:material-icons-extended:1.5.4'
+    // Optional - Add window size utils
+    implementation 'androidx.compose.material3:material3-window-size-class:1.2.0-beta02'
+
+    // Optional - Integration with activities
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    // Optional - Integration with ViewModels
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+
+    // 颜色选择
+    implementation 'com.github.skydoves:colorpicker-compose:1.0.7'
+
+}

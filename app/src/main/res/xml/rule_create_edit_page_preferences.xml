@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/match_mode">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="rule_notification_channel_show_status"
+            android:title="@string/notification_channel_show_status" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/title_notification">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="match_notification_show_status"
+            android:title="@string/match_notification_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="test_notification_show_status"
+            android:title="@string/test_notification_show_status" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/action_text">
+
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="remove_action_show_status"
+            android:title="@string/remove_notification_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="share_action_show_status"
+            android:title="@string/share_action_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="fixed_action_show_status"
+            android:title="@string/fixed_action_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="tip_action_show_status"
+            android:title="@string/tip_action_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="copy_action_show_status"
+            android:title="@string/copy_notification_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="click_notification_action_show_status"
+            android:title="@string/click_notification_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="click_button_action_show_status"
+            android:title="@string/click_button_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="barrage_notification_action_show_status"
+            android:title="@string/barrage_action_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="popup_notification_action_show_status"
+            android:title="@string/popup_action_show_status" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/other">
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="rule_action_setting_show_status"
+            android:title="@string/action_setting_show_status" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="rule_setting_show_status"
+            android:title="@string/rule_setting_show_status" />
+    </PreferenceCategory>
+</PreferenceScreen>

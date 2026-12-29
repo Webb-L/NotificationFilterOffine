@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/createRule"
+        android:title="@string/create_rule" />
+    <item
+        android:id="@+id/ruleTest"
+        android:title="@string/rule_test" />
+    <item
+        android:id="@+id/restoreNotice"
+        android:title="@string/restore_notice" />
+    <item
+        android:id="@+id/openApp"
+        android:title="@string/open_app" />
+    <item
+        android:id="@+id/openNotification"
+        android:title="@string/open_notification" />
+    <item
+        android:id="@+id/share"
+        android:title="@string/share" />
+    <item
+        android:id="@+id/copy"
+        android:title="@android:string/copy" />
+    <item
+        android:id="@+id/delete"
+        android:title="@string/delete" />
+    <item
+        android:id="@+id/delete_all"
+        android:title="@string/delete_all" />
+</menu>
