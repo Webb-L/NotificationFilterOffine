@@ -23,6 +23,8 @@ object RuleMatchUtils {
         buttonGroup: List<String>,
         channelId: String?,
     ): Boolean {
+        if (!isWithinTimeRanges(ruleData.rule.runTimeRanges)) return false
+
         // 判断用户是否需要过滤通知渠道
         val isFilter =
             if (ruleData.rule.ruleChannel.isNotEmpty()) {
@@ -89,201 +91,27 @@ object RuleMatchUtils {
         val ruleContent = ruleData.rule.ruleContent.toRegex()
         val ruleButton = ruleData.rule.ruleButton.toRegex()
         val ruleNotification = ruleData.rule.ruleNotification.toRegex()
-        var isFilter = false
-
         if (
             ruleData.rule.ruleMatchType == 0 &&
             ruleData.rule.ruleNotification.isNotEmpty() &&
             (title.isNotEmpty() || subtitle.isNotEmpty() || content.isNotEmpty()) &&
             ruleNotification.containsMatchIn(title + subtitle + content)
         ) {
-            if (buttons.isNotEmpty()) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            } else {
-                isFilter = true
-            }
-        } else {
-            if (
-                ruleData.range.size == 1 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleTitle.containsMatchIn(title)
-            ) {
-                isFilter = true
-            }
-            if (
-                ruleData.range.size == 1 &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleSubTitle.containsMatchIn(subtitle)
-            ) {
-                isFilter = true
-            }
-            // 只匹配内容。
-            if (
-                ruleData.range.size == 1 &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                isFilter = true
-            }
-            // 只匹配按钮。
-            if (
-                ruleData.range.size == 1 &&
-                ruleData.range.contains(RuleRangeData.BUTTON)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
-            //==================================================================================================
-            // 匹配标题副标题。
-            if (
-                ruleData.range.size == 2 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleTitle.containsMatchIn(title) &&
-                ruleSubTitle.containsMatchIn(subtitle)
-            ) {
-                isFilter = true
-            }
-            // 匹配标题内容。
-            if (
-                ruleData.range.size == 2 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleTitle.containsMatchIn(title) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                isFilter = true
-            }
-            // 匹配标题按钮。
-            if (
-                ruleData.range.size == 2 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.BUTTON) &&
-                ruleTitle.containsMatchIn(title)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
-
-            // 匹配副标题内容。
-            if (
-                ruleData.range.size == 2 &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleSubTitle.containsMatchIn(subtitle) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                isFilter = true
-            }
-            // 匹配副标题按钮。
-            if (
-                ruleData.range.size == 2 &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleData.range.contains(RuleRangeData.BUTTON) &&
-                ruleSubTitle.containsMatchIn(subtitle)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
-
-            // 匹配内容按钮。
-            if (
-                ruleData.range.size == 2 &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleData.range.contains(RuleRangeData.BUTTON) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
-            //==================================================================================================
-            // 匹配标题副标题内容。
-            if (
-                ruleData.range.size == 3 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleTitle.containsMatchIn(title) &&
-                ruleSubTitle.containsMatchIn(subtitle) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                isFilter = true
-            }
-            // 匹配标题副标题按钮。
-            if (
-                ruleData.range.size == 3 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleData.range.contains(RuleRangeData.BUTTON) &&
-                ruleTitle.containsMatchIn(title) &&
-                ruleSubTitle.containsMatchIn(subtitle)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
-            // 匹配标题内容按钮。
-            if (
-                ruleData.range.size == 3 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleData.range.contains(RuleRangeData.BUTTON) &&
-                ruleTitle.containsMatchIn(title) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
-            //==================================================================================================
-            // 匹配标题内容按钮。
-            if (
-                ruleData.range.size == 4 &&
-                ruleData.range.contains(RuleRangeData.TITLE) &&
-                ruleData.range.contains(RuleRangeData.SUB_TITLE) &&
-                ruleData.range.contains(RuleRangeData.CONTENT) &&
-                ruleData.range.contains(RuleRangeData.BUTTON) &&
-                ruleTitle.containsMatchIn(title) &&
-                ruleSubTitle.containsMatchIn(subtitle) &&
-                ruleContent.containsMatchIn(content)
-            ) {
-                for (text in buttons) {
-                    if (ruleButton.containsMatchIn(text)) {
-                        isFilter = true
-                        break
-                    }
-                }
-            }
+            return buttons.isEmpty() || buttons.any(ruleButton::containsMatchIn)
         }
 
-        return isFilter
+        // 只检查选中的字段。空范围、重复编号或未知编号不能扩大匹配范围。
+        val fields = ruleData.range.toSet()
+        if (fields.isEmpty() || fields.size != ruleData.range.size) return false
+        return fields.all { field ->
+            when (field) {
+                RuleRangeData.TITLE -> ruleTitle.containsMatchIn(title)
+                RuleRangeData.SUB_TITLE -> ruleSubTitle.containsMatchIn(subtitle)
+                RuleRangeData.CONTENT -> ruleContent.containsMatchIn(content)
+                RuleRangeData.BUTTON -> buttons.any(ruleButton::containsMatchIn)
+                else -> false
+            }
+        }
     }
 
     /**

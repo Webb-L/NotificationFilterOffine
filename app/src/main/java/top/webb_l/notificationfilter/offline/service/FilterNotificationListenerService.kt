@@ -42,6 +42,7 @@ import top.webb_l.notificationfilter.offline.repository.local.RuleRepository
 import top.webb_l.notificationfilter.offline.ui.activity.local.notifications.NotificationActivity
 import top.webb_l.notificationfilter.offline.utils.RuleMatchUtils
 import top.webb_l.notificationfilter.offline.utils.TasksUtils
+import top.webb_l.notificationfilter.offline.utils.isWithinTimeRanges
 import top.webb_l.notificationfilter.offline.utils.rule.RuleBroadcastModeUtils
 import top.webb_l.notificationfilter.offline.utils.rule.action.*
 import java.text.SimpleDateFormat
@@ -342,7 +343,6 @@ class FilterNotificationListenerService : NotificationListenerService() {
      * @param channelId String
      * @param sbn StatusBarNotification
      */
-    @SuppressLint("SimpleDateFormat")
     private suspend fun matchNotification(
         rules: List<FilterRuleData>,
         notificationId: Long,
@@ -351,8 +351,6 @@ class FilterNotificationListenerService : NotificationListenerService() {
         channelId: String,
         sbn: StatusBarNotification
     ) {
-        var isFilter = false
-        // 判断通知是否和可以执行。
         for (ruleData in rules) {
             if (isEndRules) return
             // 随机执行
@@ -387,58 +385,14 @@ class FilterNotificationListenerService : NotificationListenerService() {
                 ) continue
             }
 
-            // 判断规则是否存在执行时间段，如果有就判断是否在这个时间段。
-            val runTimeRanges = ruleData.rule.runTimeRanges
-            if (runTimeRanges.isNotEmpty()) {
-                val timeRegex =
-                    Regex("(20|21|22|23|[0-1]\\d):([0-5]\\d)-(20|21|22|23|[0-1]\\d):([0-5]\\d)")
-                for (matchResult in timeRegex.findAll(runTimeRanges)) {
-                    val runTimeRange = matchResult.value
-                    if (runTimeRange.isEmpty()) continue
-                    val time = runTimeRange.split("-")
-                    val startTime =
-                        SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                            .parse("1970-01-01 ${time[0]}:00")?.time
-                            ?: 0
-
-                    val endTime =
-                        SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                            .parse("1970-01-01 ${time[1]}:00")?.time ?: 0
-
-                    val now = LocalDateTime.now()
-                    val nowTime =
-                        SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                            .parse("1970-01-01 ${now.hour}:${now.minute}:00")?.time ?: 0
-
-                    if (startTime <= nowTime && nowTime <= endTime) {
-                        Log.e("TAG", "filterNotification: $startTime, $endTime, $nowTime")
-                        isFilter = RuleMatchUtils.checkIfItMatches(
-                            ruleData,
-                            notificationInfo.title,
-                            notificationInfo.subtitle,
-                            notificationInfo.content,
-                            notificationInfo.buttons.map {
-                                it.title
-                            },
-                            channelId
-                        )
-                        break
-                    }
-
-                }
-            } else {
-                isFilter = RuleMatchUtils.checkIfItMatches(
-                    ruleData,
-                    notificationInfo.title,
-                    notificationInfo.subtitle,
-                    notificationInfo.content,
-                    notificationInfo.buttons.map {
-                        it.title
-                    },
-                    channelId
-                )
-            }
-
+            val isFilter = RuleMatchUtils.checkIfItMatches(
+                ruleData,
+                notificationInfo.title,
+                notificationInfo.subtitle,
+                notificationInfo.content,
+                notificationInfo.buttons.map { it.title },
+                channelId
+            )
 
             if (isFilter) {
                 if (notificationTotalList.size > 5) notificationTotalList.removeAt(0)
@@ -497,7 +451,6 @@ class FilterNotificationListenerService : NotificationListenerService() {
      * @param ruleData FilterRuleData
      * @param ruleData FilterRuleData
      */
-    @SuppressLint("SimpleDateFormat")
     private suspend fun runRuleActionSettings(
         events: List<Short>,
         notificationInfo: SimpleStatusBarNotification,
@@ -540,40 +493,7 @@ class FilterNotificationListenerService : NotificationListenerService() {
                 ) continue
             }
 
-            // 检测执行时间段
-            var isRunTimeRange = true
-            if (actionSetting.runTimeRanges.isNotEmpty()) {
-                val timeRegex =
-                    Regex("(20|21|22|23|[0-1]\\d):([0-5]\\d)-(20|21|22|23|[0-1]\\d):([0-5]\\d)")
-                for (matchResult in timeRegex.findAll(actionSetting.runTimeRanges)) {
-                    val runTimeRange = matchResult.value
-                    if (runTimeRange.isEmpty()) continue
-                    val time = runTimeRange.split("-")
-                    val startTime =
-                        SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                            .parse("1970-01-01 ${time[0]}:00")?.time
-                            ?: 0
-
-                    val endTime =
-                        SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                            .parse("1970-01-01 ${time[1]}:00")?.time ?: 0
-
-                    val now = LocalDateTime.now()
-                    val nowTime =
-                        SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                            .parse("1970-01-01 ${now.hour}:${now.minute}:00")?.time ?: 0
-
-                    if (startTime <= nowTime && nowTime <= endTime) {
-                        Log.e("TAG", "filterNotification: $startTime, $endTime, $nowTime")
-                        isRunTimeRange = false
-                        break
-                    }
-                }
-            } else {
-                isRunTimeRange = false
-            }
-
-            if (isRunTimeRange) continue
+            if (!isWithinTimeRanges(actionSetting.runTimeRanges)) continue
 
             delay(actionSetting.delay * 1000L)
 

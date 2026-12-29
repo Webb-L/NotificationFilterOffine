@@ -130,6 +130,13 @@ object OutputMatchNotification {
         return tempMap
     }
 
+    private fun expandField(template: String, variables: String, text: String): String {
+        if (text.isNotEmpty()) return outputText(variables, template, text)
+        return variables.parseVariableKeys().fold(template) { result, key ->
+            result.replace(key, "")
+        }
+    }
+
     @SuppressLint("SimpleDateFormat")
     fun outputTexts(
         notificationInfo: SimpleStatusBarNotification,
@@ -137,47 +144,14 @@ object OutputMatchNotification {
         useVariable: String,
         packageName: String
     ): String {
-        var outputTempText = ""
-        if (notificationInfo.title.isNotEmpty()) {
-            outputTempText = outputText(
-                output.titleVariable,
-                useVariable,
-                notificationInfo.title
-            )
-        } else {
-            output.titleVariable.parseVariableKeys().map {
-                outputTempText = outputTempText.replace(it, "")
-            }
-        }
-
-        if (notificationInfo.subtitle.isNotEmpty()) {
-            outputTempText = outputText(
-                output.subtitleVariable,
-                outputTempText,
-                notificationInfo.subtitle
-            )
-        } else {
-            output.subtitleVariable.parseVariableKeys().map {
-                outputTempText = outputTempText.replace(it, "")
-            }
-        }
-
-        if (notificationInfo.content.isNotEmpty()) {
-            outputTempText = outputText(
-                output.contentVariable,
-                outputTempText,
-                notificationInfo.content
-            )
-        } else {
-            output.contentVariable.parseVariableKeys().map {
-                outputTempText = outputTempText.replace(it, "")
-            }
-        }
+        val withTitle = expandField(useVariable, output.titleVariable, notificationInfo.title)
+        val withSubtitle = expandField(withTitle, output.subtitleVariable, notificationInfo.subtitle)
+        val withContent = expandField(withSubtitle, output.contentVariable, notificationInfo.content)
 
         val notificationDate = notificationInfo.createDate.toLong()
         val nowDate = Date()
 
-        return outputTempText.replace(
+        return withContent.replace(
             "\$app",
             ApplicationUtils(MyApplication.myContext, packageName).getName().toString()
         ).replace(
